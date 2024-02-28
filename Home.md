@@ -1,4 +1,4 @@
-#answer 1
+
 Task -1: Implement the above design in C++ using OOP concepts. Further,
 initialize a GitHub repository in your account (i.e., college email - @kletech)
 and push the code with comment as “sprint-1 -- class skeleton -- version
