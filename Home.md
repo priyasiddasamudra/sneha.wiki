@@ -119,3 +119,71 @@ int main() {
 
     return 0;
 }
+task 2
+#include <iostream>
+
+class TemperatureSensor {
+private:
+    float currentTemperature;
+public:
+    float getCurrentTemperature() const {
+        return currentTemperature;
+    }
+
+    void setCurrentTemperature(float temp) {
+        currentTemperature = temp;
+    }
+};
+
+class HeatingSystem {
+public:
+    float calculateRequiredTemperature(float currentTemp) const {
+        // Simple example calculation, replace with actual logic
+        return currentTemp + 20.0f; // Adding 20 degrees for demonstration
+    }
+};
+
+class BathroomGeyser {
+private:
+    TemperatureSensor tempSensor;
+    HeatingSystem heatingSystem;
+    float heatingTemperature;
+public:
+    void activateGeyser() {
+        float currentTemp = tempSensor.getCurrentTemperature();
+        float requiredTemp = heatingSystem.calculateRequiredTemperature(currentTemp);
+        heatingTemperature = requiredTemp;
+    }
+
+    float getHeatingTemperature() const {
+        return heatingTemperature;
+    }
+};
+
+class SmartHomeSystem {
+public:
+    void giveSolution(float heatingTemp) const {
+        std::cout << "Geyser activated. Heating temperature: " << heatingTemp << " degrees." << std::endl;
+    }
+};
+
+class Homeowner {
+public:
+    void getOutOfBed(BathroomGeyser& geyser, SmartHomeSystem& smartHome) {
+        geyser.activateGeyser();
+        float heatingTemp = geyser.getHeatingTemperature();
+        smartHome.giveSolution(heatingTemp);
+    }
+};
+
+int main() {
+    TemperatureSensor tempSensor;
+    BathroomGeyser geyser;
+    SmartHomeSystem smartHome;
+    Homeowner homeowner;
+
+    // Simulating homeowner getting out of bed
+    homeowner.getOutOfBed(geyser, smartHome);
+
+    return 0;
+}
